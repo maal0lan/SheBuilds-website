@@ -10,6 +10,7 @@ import {
 } from '../../merch/MerchIcons.jsx'
 import { MerchVisual } from '../../merch/MerchVisual.jsx'
 import { useMerch } from '../../merch/useMerch.js'
+import { downloadInvoicePdf } from '../../merch/invoicePdf.js'
 import { formatCurrency, formatDateTime } from '../../merch/utils.js'
 import { BRUTAL_CARD, BRUTAL_INPUT, PILL_INK, PILL_PRIMARY } from '../../merch/merchStyles.js'
 import usePageTitle from '../../components/usePageTitle.js'
@@ -275,6 +276,14 @@ export default function MerchOrderTrack() {
               GST Invoice: {order.gst_invoice.invoice_number}
             </p>
           )}
+          <button
+            type="button"
+            onClick={() => downloadInvoicePdf(order)}
+            className={`${PILL_PRIMARY} mt-3 w-full text-sm py-2`}
+          >
+            <FileTextIcon className="w-4 h-4" />
+            Download Invoice
+          </button>
         </div>
       </div>
 

@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
-import { CheckCircleIcon, ClockIcon } from '../../merch/MerchIcons.jsx'
+import { CheckCircleIcon, ClockIcon, FileTextIcon } from '../../merch/MerchIcons.jsx'
 import { useMerch } from '../../merch/useMerch.js'
+import { downloadInvoicePdf } from '../../merch/invoicePdf.js'
 import { formatCurrency, formatDateTime } from '../../merch/utils.js'
 import { BRUTAL_CARD, PILL_INK, PILL_PRIMARY, PILL_SURFACE } from '../../merch/merchStyles.js'
 import usePageTitle from '../../components/usePageTitle.js'
@@ -147,6 +148,14 @@ export default function MerchOrderConfirmation() {
       </div>
 
       <div className="flex flex-col sm:flex-row gap-3">
+        <button
+          type="button"
+          onClick={() => downloadInvoicePdf(order)}
+          className={`flex-1 ${PILL_PRIMARY}`}
+        >
+          <FileTextIcon className="w-4 h-4" />
+          Download Invoice
+        </button>
         <Link to={`/merch/order/${order.id}`} className={`flex-1 ${PILL_INK}`}>
           Track Your Order <span aria-hidden="true">→</span>
         </Link>
